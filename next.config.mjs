@@ -1,11 +1,9 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // pdf-parse depends on pdfjs-dist which uses Object.defineProperty in ways
-  // that are incompatible with webpack's module system. Running it natively
-  // in Node.js (instead of bundling it) resolves the crash.
-  // (Next.js 14 uses experimental.serverComponentsExternalPackages)
   experimental: {
-    serverComponentsExternalPackages: ["pdf-parse", "pdfjs-dist"],
+    // pdf-parse runs a test during module init which breaks webpack bundling.
+    // Loading it natively in Node.js at runtime avoids this.
+    serverComponentsExternalPackages: ["pdf-parse"],
   },
 };
 
